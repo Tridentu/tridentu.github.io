@@ -33,6 +33,7 @@ exclude:
 - README.md
 
 
+og_image: 'images/og-banner.png'
 
 paginate: 2
 
