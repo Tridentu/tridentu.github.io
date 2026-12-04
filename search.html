@@ -1,0 +1,61 @@
+---
+layout: default
+title: Search
+permalink: /search/
+search_exclude: true
+---
+
+<form id="search-form" action="{{ '/search/' | relative_url }}" method="get">
+  <input type="search" id="search-input" name="q" placeholder="Search site..." autocomplete="off">
+  <button type="submit">Search</button>
+</form>
+
+<ul id="search-results"></ul>
+
+<script>
+(async function () {
+  const input = document.getElementById('search-input');
+  const resultsList = document.getElementById('search-results');
+  const params = new URLSearchParams(window.location.search);
+  const initialQuery = params.get('q') || '';
+
+  const response = await fetch('{{ "/search.json" | relative_url }}');
+  const pages = await response.json();
+
+  function runSearch(query) {
+    const q = query.trim().toLowerCase();
+    resultsList.innerHTML = '';
+    if (!q) return;
+
+    const matches = pages.filter(item =>
+      item.title.toLowerCase().includes(q) ||
+      item.tags.toLowerCase().includes(q) ||
+      item.content.toLowerCase().includes(q)
+    );
+
+    if (matches.length === 0) {
+      resultsList.innerHTML = '<li>No results found.</li>';
+      return;
+    }
+
+    matches.forEach(item => {
+      const li = document.createElement('li');
+      const snippet = item.content.substring(0, 160);
+      li.innerHTML = `<a href="${item.url}"><strong>${item.title}</strong></a><p>${snippet}...</p>`;
+      resultsList.appendChild(li);
+    });
+  }
+
+  input.addEventListener('input', () => {
+    const url = new URL(window.location);
+    url.searchParams.set('q', input.value);
+    window.history.replaceState({}, '', url);
+    runSearch(input.value);
+  });
+
+  if (initialQuery) {
+    input.value = initialQuery;
+    runSearch(initialQuery);
+  }
+})();
+</script>

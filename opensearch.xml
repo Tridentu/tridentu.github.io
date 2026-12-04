@@ -1,0 +1,11 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com">
+    <ShortName>{{ site.title | xml_escape }}</ShortName>
+    <Description>Search {{ site.title | xml_escape }}</Description>
+    <InputEncoding>UTF-8</InputEncoding>
+    <Image width="16" height="16" type="image/png">{{ '/assets/images/tridentu.png' | absolute_url }}</Image>
+    <Url type="text/html" method="get" template="{{ '/search/' | absolute_url }}?q={searchTerms}"/>
+</OpenSearchDescription>
